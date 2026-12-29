@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+<title>Admin</title>
+</head>
+<body>
+  <header>
+    <nav>
+<a href="index.html">Accueil</a>
+<a href="nos services.html">Nos services</a>
+<a href="reserve.html">Réserver</a>
+<a href="rendez-vous.html" class="actif">Rendez-vous</a>
+<a href="a propos.html">À propos</a>
+<a href="Contact.html">Contact</a>
+    </nav>
+</header>
+<h1>Mes rendez-vous</h1>
+<form id="login">
+  <input id="email" type="email" placeholder="E-mail" required>
+  <input id="mdp" type="password" placeholder="Mot de passe" required>
+  <button>Se connecter</button>
+</form>
+<div id="panneau" hidden>
+  <button id="actualiser">Actualiser</button>
+  <button id="sortir">Se déconnecter</button>
+  <div id="liste"></div>
+</div>
+<p id="msg" role="status"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+async function afficher() {
+  const { data: { session } } = await db.auth.getSession();
+  login.hidden = !!session;
+  panneau.hidden = !session;
+  if (!session) return;
+  const { data, error } = await db.from("rendez_vous")
+    .select().order("date_rdv").order("heure");
+  if (error) { msg.textContent = error.message; return; }
+  msg.textContent = data.length ? "" : "Aucun rendez-vous.";
+  liste.replaceChildren(...data.map(carte));
+}
+function carte(r) {
+  const a = document.createElement("article");
+  const p = document.createElement("p");
+  p.textContent = `${r.date_rdv} à ${r.heure.slice(0,5)}, ${r.service}. ${r.nom}, ${r.telephone} (${r.statut})`;
+  a.append(p);
+  for (const [texte, statut] of [["Confirmer","confirmé"],["Annuler","annulé"]]) {
+    const b = document.createElement("button");
+    b.textContent = texte;
+    b.onclick = async () => {
+      const { error } = await db.from("rendez_vous").update({ statut }).eq("id", r.id);
+      if (error) msg.textContent = error.message; else afficher();
+    };
+    a.append(b);
+  }
+  return a;
+}
+login.onsubmit = async (e) => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword({ email: email.value, password: mdp.value });
+  if (error) msg.textContent = "Connexion refusée."; else afficher();
+};
+actualiser.onclick = afficher;
+sortir.onclick = async () => { await db.auth.signOut(); liste.replaceChildren(); msg.textContent = ""; afficher(); };
+afficher();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Studio</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header>
+        <nav>
+    
+<a href="index.html">Accueil</a>
+<a href="nos services.html">Nos services</a>
+<a href="reserve.html" class="actif">Réserver</a>
+<a href="rendez-vous.html">Rendez-vous</a>
+<a href="a propos.html">À propos</a>
+<a href="Contact.html">Contact</a>
+</nav>
+</header>
+<section id="reserve" novalidate>
+  <main>
+  <h1>Prendre rendez-vous</h1>
+  <form id="formulaire">
+    <label>Nom complet <input type="text" id="nom"></label>
+    <label>Téléphone <input type="tel" id="tel" placeholder="0140000000"></label>
+    <fieldset>
+      <legend>Services</legend>
+      <label><input type="checkbox" value="Coiffure" data-prix="5000"> Coiffure (5000 FCFA)</label>
+      <label><input type="checkbox" value="Maquillage" data-prix="6000"> Maquillage (6000 FCFA)</label>
+      <label><input type="checkbox" value="Manucure" data-prix="3000"> Manucure (3000 FCFA)</label>
+      <label><input type="checkbox" value="Pédicure" data-prix="2000"> Pédicure (2000 FCFA)</label>
+      <label><input type="checkbox" value="Soin du visage" data-prix="8000"> Soin du visage (8000 FCFA)</label>
+    </fieldset>
+    <p id="total" class="total">Total estimé : 0 FCFA</p>
+    <label>Date <input type="date" id="date"></label>
+    <label>Heure <input type="time" id="heure"></label>
+    <label>Commentaire (facultatif) <textarea id="note"></textarea></label>
+    <button>Enregistrer le rendez-vous</button>
+    <p id="msg" role="status"></p>
+  </form>
+</main>  
+</section>
+   <footer>
+<br><br><p>© 2026 Beauty Studio</p>
+</footer>  
+<script src="script.js" defer></script> 
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</body>
+</html>
